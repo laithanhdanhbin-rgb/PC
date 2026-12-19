@@ -148,8 +148,7 @@ services:
       - "8006:8006"
       - "3389:3389/tcp"
     volumes:
-      - /tmp/docker-data:/mnt/disco1
-      - windows-data:/mnt/windows-data
+      - windows-data:/storage
     devices:
       - "/dev/kvm:/dev/kvm"
       - "/dev/net/tun:/dev/net/tun"
@@ -159,6 +158,8 @@ services:
 volumes:
   windows-data:
 ```
+
+The named `windows-data` volume is mounted at the Windows image's `/storage` directory, where its virtual disk is kept. It survives container restarts and recreation. Do not run `docker-compose -f windows10.yml down -v` unless you intend to delete that data.
 
 ---
 
